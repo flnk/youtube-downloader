@@ -14,7 +14,7 @@
 - Завантаження як **MP4** або лише аудіо (**MP3**)
 - Вибір папки збереження (за замовчуванням `Downloads`)
 - Відображення прогресу завантаження в реальному часі
-- Збірка у вигляді окремого **Windows `.exe`** та **macOS `.app` / `.dmg`** за допомогою PyInstaller
+- Збірка у вигляді окремого **Windows `.exe`**, **macOS `.app` / `.dmg`** та портативної збірки для **Linux** (зібрано на Fedora) за допомогою PyInstaller
 
 ## Технології
 
@@ -63,6 +63,31 @@ chmod +x build.sh
 ```
 
 Результат: `YouTubeDownloader.dmg`.
+
+### Linux (Fedora, x86_64)
+
+PyInstaller не робить крос-компіляцію, тому збирати потрібно на Linux.
+Встановіть залежності (для ffmpeg може знадобитися [RPM Fusion](https://rpmfusion.org/)):
+
+```bash
+sudo dnf install python3 python3-pip python3-tkinter ffmpeg
+```
+
+Потім зберіть:
+
+```bash
+chmod +x build-linux.sh launch.sh
+./build-linux.sh
+```
+
+Запуск:
+
+```bash
+./dist/"YouTube Downloader"/launch.sh
+```
+
+Результат — портативна папка PyInstaller (не RPM / AppImage). FFmpeg береться із системи, тому він має бути встановлений. Для підтримки YouTube JavaScript challenges рекомендовано [Deno](https://deno.com/).
+Готовий архів доступний у розділі **Releases**. Докладніше дивіться в [README-LINUX.md](README-LINUX.md).
 
 ## Примітки
 
