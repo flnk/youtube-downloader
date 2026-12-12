@@ -1,7 +1,5 @@
 # YouTube Downloader
 
-[🇬🇧 English](README.md) | 🇺🇦 Українська
-
 Невеликий застосунок для завантаження відео або аудіо з YouTube.
 Запускає локальний сервер Flask і відкриває простий веб-інтерфейс у браузері.
 Працює на основі [yt-dlp](https://github.com/yt-dlp/yt-dlp) та [ffmpeg](https://ffmpeg.org/).
