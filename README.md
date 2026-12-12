@@ -14,7 +14,7 @@ Built on [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.
 - Download as **MP4** or audio only (**MP3**)
 - Choose the destination folder (defaults to `Downloads`)
 - Live download progress
-- Packaged as a standalone **Windows `.exe`** and a **macOS `.app` / `.dmg`** with PyInstaller
+- Packaged with PyInstaller as a standalone **Windows `.exe`**, a **macOS `.app` / `.dmg`** and a portable **Linux** build (built on Fedora)
 
 ## Tech stack
 
@@ -63,6 +63,31 @@ chmod +x build.sh
 ```
 
 Output: `YouTubeDownloader.dmg`.
+
+### Linux (Fedora, x86_64)
+
+PyInstaller does not cross-compile, so the build must be done on Linux.
+Install dependencies (ffmpeg may require [RPM Fusion](https://rpmfusion.org/)):
+
+```bash
+sudo dnf install python3 python3-pip python3-tkinter ffmpeg
+```
+
+Then build:
+
+```bash
+chmod +x build-linux.sh launch.sh
+./build-linux.sh
+```
+
+Run it with:
+
+```bash
+./dist/"YouTube Downloader"/launch.sh
+```
+
+The result is a portable PyInstaller folder (not an RPM / AppImage). ffmpeg is taken from the system, so it must be installed. [Deno](https://deno.com/) is recommended for YouTube JavaScript challenges.
+A prebuilt archive is available in **Releases**. See [README-LINUX.md](README-LINUX.md) for details.
 
 ## Notes
 
